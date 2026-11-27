@@ -51,8 +51,7 @@ Verify in **Table View** / **Model View** that all numeric and date columns matc
 
 1. Click **Enter Data** on the Home ribbon, create a blank table named `_Measures`, and click **Load**.
 2. Create measures in `_Measures` in the following order:
-   1. [`DAX/01_BaseMeasures.dax`](file:///c:/Users/Zaid Mohammed/Downloads/GroupExport_ControlTower/DAX/01_BaseMeasures.dax) (Base volume must exist first as downstream measures reference `[Total Shipments]`).
-   2. [`DAX/02_MilestoneMeasures.dax`](file:///c:/Users/Zaid Mohammed/Downloads/GroupExport_ControlTower/DAX/02_MilestoneMeasures.dax) (References `[Total Shipments]`).
-   3. [`DAX/03_PerformanceMeasures.dax`](file:///c:/Users/Zaid Mohammed/Downloads/GroupExport_ControlTower/DAX/03_PerformanceMeasures.dax) (Schedule monitoring warnings).
-   4. [`DAX/04_DataQualityMeasures.dax`](file:///c:/Users/Zaid Mohammed/Downloads/GroupExport_ControlTower/DAX/04_DataQualityMeasures.dax) (Completeness & gap audits).
+   1. [`DAX/01_BaseMeasures.dax`](file:///c:/Users/Zaid%20Mohammed/Downloads/GroupExport_ControlTower/DAX/01_BaseMeasures.dax) (Raw shipment counts, volumetrics, modes, and entity counts).
+   2. [`DAX/02_MilestoneMeasures.dax`](file:///c:/Users/Zaid%20Mohammed/Downloads/GroupExport_ControlTower/DAX/02_MilestoneMeasures.dax) (Recorded milestone date counts and raw elapsed day durations).
+   3. [`DAX/04_DataQualityMeasures.dax`](file:///c:/Users/Zaid%20Mohammed/Downloads/GroupExport_ControlTower/DAX/04_DataQualityMeasures.dax) (Completeness & missing field audits).
 3. Delete `Column1` from `_Measures` to convert it into a pure Measure Table.

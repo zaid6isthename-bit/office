@@ -1,9 +1,8 @@
 // =============================================================================
-// DAX Measure Library: 01_BaseMeasures.dax (Phase 2.1 Reconciled)
-// Description: Core shipment volume, mass, container volumetrics,
-//              transport modes (Air, Sea, Courier, Sea + Air), load types (FCL/LCL),
-//              and source-reported Consignment Status & Performance measures.
-//              RECONCILED: Removed unverified ATD departure measures.
+// DAX Measure Library: 01_BaseMeasures.dax (Raw Data Analysis Only)
+// Description: Raw shipment counts, cargo volumetrics, entity counts,
+//              transport mode & load type distributions, and raw counts of
+//              source-reported status fields. Zero departmental/partner KPIs.
 // Author: Principal Power BI Solution Architect & DAX Specialist
 // =============================================================================
 
@@ -12,43 +11,53 @@
 [Total Shipments] = 
 COUNTROWS(fct_ShipmentTracking)
 
-// --- 2. Source-Reported Consignment Status (Operational Category A) ---
-// Note: Reflects the operational classification directly entered in source workbook.
+// --- 2. Raw Source-Reported Field Distributions (Descriptive Counts Only) ---
 
-[Source Consignment On-Time] = 
+[Consignment Status: On Time] = 
 CALCULATE(
     [Total Shipments],
     fct_ShipmentTracking[Consignment_Status] = "On Time"
 )
 
-[Source Consignment Delayed] = 
+[Consignment Status: Delayed] = 
 CALCULATE(
     [Total Shipments],
     fct_ShipmentTracking[Consignment_Status] = "Delayed"
 )
 
-[Source Consignment Unclassified] = 
+[Consignment Status: Unclassified] = 
 CALCULATE(
     [Total Shipments],
     fct_ShipmentTracking[Consignment_Status] IN {"Unclassified", "", "null"} 
         || ISBLANK(fct_ShipmentTracking[Consignment_Status])
 )
 
-[Source Consignment On-Time %] = 
-DIVIDE(
-    [Source Consignment On-Time],
-    [Source Consignment On-Time] + [Source Consignment Delayed],
-    0
+[Performance Field: Passed] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] = "Passed"
 )
 
-[Source Consignment Delayed %] = 
-DIVIDE(
-    [Source Consignment Delayed],
-    [Source Consignment On-Time] + [Source Consignment Delayed],
-    0
+[Performance Field: Pending] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] = "Pending"
 )
 
-// --- 2b. Distinct Entity Counts (Under Current Filter Context) ---
+[Performance Field: Failed] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] = "Failed"
+)
+
+[Performance Field: Unclassified] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] IN {"Unclassified", "", "null"} 
+        || ISBLANK(fct_ShipmentTracking[Performance])
+)
+
+// --- 3. Distinct Entity Counts (Under Current Filter Context) ---
 
 [Distinct Customers] = 
 DISTINCTCOUNT(fct_ShipmentTracking[Customer_Key])
@@ -64,41 +73,6 @@ DISTINCTCOUNT(fct_ShipmentTracking[Carrier_Key])
 
 [Distinct Shipment Statuses] = 
 DISTINCTCOUNT(fct_ShipmentTracking[Shipment_Status])
-
-// --- 3. Source-Reported Performance Classification (Operational Category A) ---
-// Note: Reflects the 4 verified source performance states.
-
-[Performance Passed] = 
-CALCULATE(
-    [Total Shipments],
-    fct_ShipmentTracking[Performance] = "Passed"
-)
-
-[Performance Pending] = 
-CALCULATE(
-    [Total Shipments],
-    fct_ShipmentTracking[Performance] = "Pending"
-)
-
-[Performance Failed] = 
-CALCULATE(
-    [Total Shipments],
-    fct_ShipmentTracking[Performance] = "Failed"
-)
-
-[Performance Unclassified] = 
-CALCULATE(
-    [Total Shipments],
-    fct_ShipmentTracking[Performance] IN {"Unclassified", "", "null"} 
-        || ISBLANK(fct_ShipmentTracking[Performance])
-)
-
-[Performance Pass Rate %] = 
-DIVIDE(
-    [Performance Passed],
-    [Performance Passed] + [Performance Failed],
-    0
-)
 
 // --- 4. Freight Volumetrics & Mass ---
 

@@ -3,7 +3,7 @@
 
 > [!WARNING]
 > **Mandatory Scope & Design Guardrails**:
-> - **Raw data and descriptive analysis only.** Zero departmental, forwarder, carrier, or plant performance evaluations/scorecards.
+> - **Raw data and descriptive analysis only.** Zero departmental/partner performance analysis and zero data-quality scoring/audits.
 > - **No fabricated map routes, GPS coordinates, ATD, or ATA.**
 
 ---
@@ -14,8 +14,8 @@
 | **KPI Card 1** | Total Shipments | `[Total Shipments]` |
 | **KPI Card 2** | Total Gross Weight (MT) | `[Total Gross Weight (MT)]` |
 | **KPI Card 3** | Total Volume (CBM) | `[Total Volume (CBM)]` |
-| **KPI Card 4** | Distinct Customers | `[Distinct Customers]` |
-| **KPI Card 5** | Doc Completeness % | `[Overall Documentation Completeness %]` |
+| **KPI Card 4** | Total Packages | `[Total Packages]` |
+| **KPI Card 5** | Distinct Customers | `[Distinct Customers]` |
 | **Stacked Column** | Monthly Shipment Volume by Mode | Axis: `dim_Date[Year_Month]`; Values: `[Total Shipments]`; Legend: `dim_TransportMode[Transport_Mode]` |
 | **Bar / Donut** | Transport Mode & Load Type Breakdown | `dim_TransportMode[Transport_Mode]`, `fct_ShipmentTracking[Container_Load_Type]`, `[Total Shipments]` |
 | **Horizontal Bar** | Volume by Plant | Axis: `dim_Plant[Plant_Display_Name]`; Value: `[Total Shipments]` |
@@ -39,10 +39,10 @@
 
 ---
 
-## Page 4: Entity & Data Quality Breakdown
+## Page 4: Entity & Volume Breakdown
 | Visual Type | Title | Verified Measures / Columns Used |
 | :--- | :--- | :--- |
 | **Table** | Volume & Weight by Customer | `dim_Customer[Customer_Name]`, `[Total Shipments]`, `[Total Gross Weight (MT)]`, `[Total Volume (CBM)]` |
-| **Table** | Volume by Forwarder | `dim_Forwarder[Freight_Forwarder]`, `[Total Shipments]`, `[Total Gross Weight (MT)]` |
-| **Table** | Volume by Carrier | `dim_Carrier[Carrier_Name]`, `[Total Shipments]`, `[Total Gross Weight (MT)]` |
-| **KPI Cards** | Raw Data Quality & Missing Fields | `[Missing Gross Weight Count]`, `[Missing ETD Count]`, `[Missing ETA Count]`, `[Missing BL / AWB Count]`, `[Chronological Inversion Count]`, `[Shipments Missing Actual Departure Date]`, `[Shipments Missing Confirmed Arrival Date]` |
+| **Table** | Volume & Weight by Forwarder | `dim_Forwarder[Freight_Forwarder]`, `[Total Shipments]`, `[Total Gross Weight (MT)]`, `[Total Volume (CBM)]` |
+| **Table** | Volume & Weight by Carrier | `dim_Carrier[Carrier_Name]`, `[Total Shipments]`, `[Total Gross Weight (MT)]`, `[Total Volume (CBM)]` |
+| **Bar Chart** | Volume by Destination Country | `fct_ShipmentTracking[Destination_Country]`, `[Total Shipments]`, `[Total Gross Weight (MT)]` |

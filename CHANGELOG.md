@@ -4,10 +4,10 @@ All notable refinements, corrections, and architectural alignments applied to th
 
 ---
 
-### [2026-11-27] - Raw Data & Descriptive Analysis Alignment (No Departmental/Partner Performance Analysis)
-- Removed `DAX/03_PerformanceMeasures.dax` (`[Pending Shipments Past ETA]`, `[% Pending Shipments Overdue ETA]`) and removed KPI pass-rate / on-time percentage scorecards (`[Source Consignment On-Time %]`, `[Source Consignment Delayed %]`, `[Performance Pass Rate %]`) from `DAX/01_BaseMeasures.dax`, leaving strictly raw counts, volumetrics, entity counts, and raw source field distributions.
+### [2026-11-27] - Raw Data & Descriptive Analysis Alignment (No Performance or Data Quality Analysis)
+- Removed `DAX/03_PerformanceMeasures.dax` and `DAX/04_DataQualityMeasures.dax`, and removed KPI pass-rate / on-time percentage scorecards from `DAX/01_BaseMeasures.dax`, leaving strictly raw counts, volumetrics, entity counts, and raw source field distributions.
 - Removed `Responsible_Dept` from `PowerQuery/dim_MilestoneStatus.pq`.
-- Updated `PHASE_3_MODEL_CONFIGURATION.md`, `PHASE_3_REPORT_BUILD_GUIDE.md`, `PHASE_3_VALIDATION_EXPECTATIONS.md`, and the interactive simulation to present raw data and descriptive breakdowns only (Page 4 renamed to **Entity & Data Quality Breakdown**).
+- Updated `PHASE_3_MODEL_CONFIGURATION.md`, `PHASE_3_REPORT_BUILD_GUIDE.md`, `PHASE_3_VALIDATION_EXPECTATIONS.md`, and the interactive simulation to present raw data and descriptive breakdowns only (Page 4 is **Entity & Volume Breakdown**).
 
 ### [2026-11-27] - Production Readiness Conversion (SharePoint Live Pipeline)
 

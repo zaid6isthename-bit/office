@@ -1,0 +1,182 @@
+// =============================================================================
+// DAX Measure Library: 01_BaseMeasures.dax (Phase 2.1 Reconciled)
+// Description: Core shipment volume, mass, container volumetrics,
+//              transport modes (Air, Sea, Courier, Sea + Air), load types (FCL/LCL),
+//              and source-reported Consignment Status & Performance measures.
+//              RECONCILED: Removed unverified ATD departure measures.
+// Author: Principal Power BI Solution Architect & DAX Specialist
+// =============================================================================
+
+// --- 1. Master Volume ---
+
+[Total Shipments] = 
+COUNTROWS(fct_ShipmentTracking)
+
+// --- 2. Source-Reported Consignment Status (Operational Category A) ---
+// Note: Reflects the operational classification directly entered in source workbook.
+
+[Source Consignment On-Time] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Consignment_Status] = "On Time"
+)
+
+[Source Consignment Delayed] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Consignment_Status] = "Delayed"
+)
+
+[Source Consignment Unclassified] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Consignment_Status] IN {"Unclassified", "", "null"} 
+        || ISBLANK(fct_ShipmentTracking[Consignment_Status])
+)
+
+[Source Consignment On-Time %] = 
+DIVIDE(
+    [Source Consignment On-Time],
+    [Source Consignment On-Time] + [Source Consignment Delayed],
+    0
+)
+
+[Source Consignment Delayed %] = 
+DIVIDE(
+    [Source Consignment Delayed],
+    [Source Consignment On-Time] + [Source Consignment Delayed],
+    0
+)
+
+// --- 2b. Distinct Entity Counts (Under Current Filter Context) ---
+
+[Distinct Customers] = 
+DISTINCTCOUNT(fct_ShipmentTracking[Customer_Key])
+
+[Distinct Plants] = 
+DISTINCTCOUNT(fct_ShipmentTracking[Plant_Key])
+
+[Distinct Forwarders] = 
+DISTINCTCOUNT(fct_ShipmentTracking[Forwarder_Key])
+
+[Distinct Carriers] = 
+DISTINCTCOUNT(fct_ShipmentTracking[Carrier_Key])
+
+[Distinct Shipment Statuses] = 
+DISTINCTCOUNT(fct_ShipmentTracking[Shipment_Status])
+
+// --- 3. Source-Reported Performance Classification (Operational Category A) ---
+// Note: Reflects the 4 verified source performance states.
+
+[Performance Passed] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] = "Passed"
+)
+
+[Performance Pending] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] = "Pending"
+)
+
+[Performance Failed] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] = "Failed"
+)
+
+[Performance Unclassified] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Performance] IN {"Unclassified", "", "null"} 
+        || ISBLANK(fct_ShipmentTracking[Performance])
+)
+
+[Performance Pass Rate %] = 
+DIVIDE(
+    [Performance Passed],
+    [Performance Passed] + [Performance Failed],
+    0
+)
+
+// --- 4. Freight Volumetrics & Mass ---
+
+[Total Gross Weight (MT)] = 
+DIVIDE(SUM(fct_ShipmentTracking[Gross_Weight_KG]), 1000, 0)
+
+[Total Net Weight (MT)] = 
+DIVIDE(SUM(fct_ShipmentTracking[Net_Weight_KG]), 1000, 0)
+
+[Total Volume (CBM)] = 
+SUM(fct_ShipmentTracking[CBM_Volume])
+
+[Total Packages] = 
+SUM(fct_ShipmentTracking[Total_Packages])
+
+[Shipments with Recorded Gross Weight] = 
+CALCULATE(
+    [Total Shipments],
+    NOT(ISBLANK(fct_ShipmentTracking[Gross_Weight_KG]))
+)
+
+[Average Weight per Shipment (MT)] = 
+DIVIDE([Total Gross Weight (MT)], [Shipments with Recorded Gross Weight], 0)
+
+// --- 5. Verified Transport Modes (Air, Sea, Courier, Sea + Air) ---
+
+[Sea Shipments] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Transport_Mode] = "Sea"
+)
+
+[Air Shipments] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Transport_Mode] = "Air"
+)
+
+[Courier Shipments] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Transport_Mode] = "Courier"
+)
+
+[Sea + Air Shipments] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Transport_Mode] = "Sea + Air"
+)
+
+[% Sea Freight] = 
+DIVIDE([Sea Shipments], [Total Shipments], 0)
+
+[% Air Freight] = 
+DIVIDE([Air Shipments], [Total Shipments], 0)
+
+[% Courier Freight] = 
+DIVIDE([Courier Shipments], [Total Shipments], 0)
+
+[% Sea + Air Freight] = 
+DIVIDE([Sea + Air Shipments], [Total Shipments], 0)
+
+// --- 6. Container Load Types (FCL vs LCL) ---
+
+[FCL Shipments] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Container_Load_Type] = "FCL"
+)
+
+[LCL Shipments] = 
+CALCULATE(
+    [Total Shipments],
+    fct_ShipmentTracking[Container_Load_Type] = "LCL"
+)
+
+[% FCL of Sea Freight] = 
+DIVIDE([FCL Shipments], [Sea Shipments], 0)
+
+[% LCL of Sea Freight] = 
+DIVIDE([LCL Shipments], [Sea Shipments], 0)

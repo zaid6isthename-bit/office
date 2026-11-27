@@ -1,0 +1,95 @@
+// =============================================================================
+// DAX Measure Library: 04_DataQualityMeasures.dax (Phase 2.1 Reconciled)
+// Description: Auditing measures evaluating master data completeness, missing
+//              mandatory fields, chronology inversions, and tracking the
+//              missing actual departure (ATD) and actual arrival (ATA) gaps.
+// Author: Principal Power BI Solution Architect & Enterprise Data Quality Auditor
+// =============================================================================
+
+// --- 1. Master Documentation Completeness Score ---
+
+[Overall Documentation Completeness %] = 
+AVERAGEX(
+    fct_ShipmentTracking,
+    (
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Shipment_ID])) && fct_ShipmentTracking[Shipment_ID] <> "MISSING_ID", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Picklist_Number])) && fct_ShipmentTracking[Picklist_Number] <> "UNASSIGNED", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Customer_Name])) && fct_ShipmentTracking[Customer_Name] <> "UNKNOWN_CUSTOMER", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Plant_Code])) && fct_ShipmentTracking[Plant_Code] <> "UNASSIGNED_PLANT", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Transport_Mode])) && fct_ShipmentTracking[Transport_Mode] <> "Unclassified", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Carrier_Name])) && fct_ShipmentTracking[Carrier_Name] <> "UNASSIGNED_CARRIER", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[BL_AWB_Number])), 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[ETD_Date])), 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[ETA_Date])), 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Consignment_Status])) && fct_ShipmentTracking[Consignment_Status] <> "Unclassified", 1, 0) +
+        IF(NOT(ISBLANK(fct_ShipmentTracking[Performance])) && fct_ShipmentTracking[Performance] <> "Unclassified", 1, 0)
+    ) / 11.0
+)
+
+// --- 2. Specific Missing Field Audits ---
+
+[Missing BL / AWB Count] = 
+CALCULATE(
+    [Total Shipments],
+    ISBLANK(fct_ShipmentTracking[BL_AWB_Number]) 
+        || fct_ShipmentTracking[BL_AWB_Number] = ""
+)
+
+[Missing ETD Count] = 
+CALCULATE(
+    [Total Shipments],
+    ISBLANK(fct_ShipmentTracking[ETD_Date])
+)
+
+[Missing ETA Count] = 
+CALCULATE(
+    [Total Shipments],
+    ISBLANK(fct_ShipmentTracking[ETA_Date])
+)
+
+[Missing Carrier Assignment Count] = 
+CALCULATE(
+    [Total Shipments],
+    ISBLANK(fct_ShipmentTracking[Carrier_Name]) 
+        || fct_ShipmentTracking[Carrier_Name] IN {"UNASSIGNED_CARRIER", "UNASSIGNED", ""}
+)
+
+[Missing Gross Weight Count] = 
+CALCULATE(
+    [Total Shipments],
+    ISBLANK(fct_ShipmentTracking[Gross_Weight_KG])
+)
+
+[% Missing Gross Weight] = 
+DIVIDE([Missing Gross Weight Count], [Total Shipments], 0)
+
+// --- 3. Missing Verified Milestone Data Gaps ---
+
+// Gap 1: Missing Actual Vessel/Flight Departure Date (ATD)
+[Shipments Missing Actual Departure Date] = 
+[Total Shipments]
+
+[% Shipments Missing Actual Departure Date] = 
+1.0
+
+// Gap 2: Missing Confirmed Physical Arrival Date (ATA)
+[Shipments Missing Confirmed Arrival Date] = 
+[Total Shipments]
+
+[% Shipments Missing Confirmed Arrival Date] = 
+1.0
+
+// --- 4. Chronological Inversion Anomalies (Verified Gates M1 to M7) ---
+
+[Chronological Inversion Count] = 
+COUNTROWS(
+    FILTER(
+        fct_ShipmentTracking,
+        // Rule 1: Dispatch cannot precede Packing
+        (NOT(ISBLANK(fct_ShipmentTracking[Packing_Completed_Date])) && NOT(ISBLANK(fct_ShipmentTracking[Factory_Dispatch_Date])) && fct_ShipmentTracking[Factory_Dispatch_Date] < fct_ShipmentTracking[Packing_Completed_Date]) ||
+        // Rule 2: Carting cannot precede Dispatch
+        (NOT(ISBLANK(fct_ShipmentTracking[Factory_Dispatch_Date])) && NOT(ISBLANK(fct_ShipmentTracking[Carting_Port_In_Date])) && fct_ShipmentTracking[Carting_Port_In_Date] < fct_ShipmentTracking[Factory_Dispatch_Date]) ||
+        // Rule 3: LEO cannot precede Carting
+        (NOT(ISBLANK(fct_ShipmentTracking[Carting_Port_In_Date])) && NOT(ISBLANK(fct_ShipmentTracking[LEO_Date])) && fct_ShipmentTracking[LEO_Date] < fct_ShipmentTracking[Carting_Port_In_Date])
+    )
+)

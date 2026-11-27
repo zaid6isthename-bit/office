@@ -1,0 +1,89 @@
+// =============================================================================
+// DAX Measure Library: 02_MilestoneMeasures.dax (Phase 2.1 Reconciled)
+// Description: Export milestone gate volume and verified cycle time durations
+//              for gates M1 through M7.
+//              RECONCILED: Milestone M8 (ATD) and M9 (ATA) measures removed
+//              because actual vessel/flight departure and actual delivery
+//              timestamps are not established in the verified source workbook.
+// Author: Principal Power BI Solution Architect & Enterprise BI Developer
+// =============================================================================
+
+// --- 1. Milestone Gate Reach Counts (Verified Recorded Dates M1 to M7) ---
+
+[Milestone M1 Count (Packed)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[Packing_Completed_Date])))
+
+[Milestone M2 Count (Dispatched)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[Factory_Dispatch_Date])))
+
+// Role-playing Date Relationship Activation (Uses inactive dim_Date -> Factory_Dispatch_Date link)
+[Dispatched Shipments (By Dispatch Date)] = 
+CALCULATE(
+    [Milestone M2 Count (Dispatched)],
+    USERELATIONSHIP(dim_Date[Date], fct_ShipmentTracking[Factory_Dispatch_Date])
+)
+
+[Milestone M3 Count (Carted / Port In)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[Carting_Port_In_Date])))
+
+[Milestone M4 Count (Customs Exam)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[Customs_Exam_Date])))
+
+[Milestone M5 Count (LEO Cleared)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[LEO_Date])))
+
+[Milestone M6 Count (BL / AWB Released)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[BL_AWB_Issue_Date])))
+
+[Milestone M7 Count (Handover Complete)] = 
+CALCULATE([Total Shipments], NOT(ISBLANK(fct_ShipmentTracking[Terminal_Handover_Date])))
+
+// --- 2. Verified Stage Cycle Time Durations (Elapsed Calendar Days) ---
+
+// Lead Time: Packing Completion to Factory Dispatch
+[Avg Factory Dispatch Lead Time (Days)] = 
+AVERAGEX(
+    FILTER(
+        fct_ShipmentTracking,
+        NOT(ISBLANK(fct_ShipmentTracking[Packing_Completed_Date]))
+            && NOT(ISBLANK(fct_ShipmentTracking[Factory_Dispatch_Date]))
+            && fct_ShipmentTracking[Factory_Dispatch_Date] >= fct_ShipmentTracking[Packing_Completed_Date]
+    ),
+    INT(fct_ShipmentTracking[Factory_Dispatch_Date] - fct_ShipmentTracking[Packing_Completed_Date])
+)
+
+// Lead Time: Factory Dispatch to Port / Terminal Carting
+[Avg Plant to Gateway Transit (Days)] = 
+AVERAGEX(
+    FILTER(
+        fct_ShipmentTracking,
+        NOT(ISBLANK(fct_ShipmentTracking[Factory_Dispatch_Date]))
+            && NOT(ISBLANK(fct_ShipmentTracking[Carting_Port_In_Date]))
+            && fct_ShipmentTracking[Carting_Port_In_Date] >= fct_ShipmentTracking[Factory_Dispatch_Date]
+    ),
+    INT(fct_ShipmentTracking[Carting_Port_In_Date] - fct_ShipmentTracking[Factory_Dispatch_Date])
+)
+
+// Dwell: Port Carting to Customs LEO Clearance
+[Avg Customs Clearance Turnaround (Days)] = 
+AVERAGEX(
+    FILTER(
+        fct_ShipmentTracking,
+        NOT(ISBLANK(fct_ShipmentTracking[Carting_Port_In_Date]))
+            && NOT(ISBLANK(fct_ShipmentTracking[LEO_Date]))
+            && fct_ShipmentTracking[LEO_Date] >= fct_ShipmentTracking[Carting_Port_In_Date]
+    ),
+    INT(fct_ShipmentTracking[LEO_Date] - fct_ShipmentTracking[Carting_Port_In_Date])
+)
+
+// Documentation Lag: LEO Clearance to BL / AWB Release
+[Avg Documentation Release Lag (Days)] = 
+AVERAGEX(
+    FILTER(
+        fct_ShipmentTracking,
+        NOT(ISBLANK(fct_ShipmentTracking[LEO_Date]))
+            && NOT(ISBLANK(fct_ShipmentTracking[BL_AWB_Issue_Date]))
+            && fct_ShipmentTracking[BL_AWB_Issue_Date] >= fct_ShipmentTracking[LEO_Date]
+    ),
+    INT(fct_ShipmentTracking[BL_AWB_Issue_Date] - fct_ShipmentTracking[LEO_Date])
+)

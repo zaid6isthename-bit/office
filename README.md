@@ -52,7 +52,7 @@ GroupExport_ControlTower/
 │   ├── 03_PerformanceMeasures.dax            # Calculated departure compliance & schedule monitoring
 │   └── 04_DataQualityMeasures.dax            # Completeness scoring, missing arrival gap audits
 ├── Themes/
-│   └── ControlTower_DarkNavy_Theme.json      # Valid Power BI theme JSON (Dark Navy / Cyan / Status)
+│   └── Legrand_Minimal_Theme.json            # Valid Power BI theme JSON (White / Grey / Legrand Red)
 ├── DataModel/
 │   └── STAR_SCHEMA_SPECIFICATION.md          # Star Schema ERD, relationships & cardinalities
 ├── ReportDesign/

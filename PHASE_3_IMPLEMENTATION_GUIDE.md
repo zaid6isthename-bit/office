@@ -73,5 +73,5 @@ Click **Close & Apply** after creating all 7 queries.
 ## 4. Theme Import Instructions
 1. In Power BI Desktop **Report View**, select the **View** ribbon.
 2. Expand the **Themes** gallery dropdown and click **Browse for themes...**.
-3. Select [`Themes/ControlTower_DarkNavy_Theme.json`](file:///c:/Users/Zaid Mohammed/Downloads/GroupExport_ControlTower/Themes/ControlTower_DarkNavy_Theme.json).
-4. Confirm canvas background updates to `#0A1128` (Deep Navy) and card callouts update to `#00D2FF` (Cyan).
+3. Select [`Themes/Legrand_Minimal_Theme.json`](file:///c:/Users/Zaid%20Mohammed/Downloads/GroupExport_ControlTower/Themes/Legrand_Minimal_Theme.json).
+4. Confirm canvas background updates to `#F7F8FA` (Light Cool Grey), cards to `#FFFFFF` (White), and primary brand accents to `#E30613` (Legrand Red).

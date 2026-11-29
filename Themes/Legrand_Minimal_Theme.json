@@ -1,46 +1,46 @@
 {
-  "name": "Logistics Control Tower Dark Navy",
+  "name": "Legrand Minimal Control Tower",
   "dataColors": [
-    "#00D2FF",
-    "#3B82F6",
-    "#00E676",
-    "#FFB300",
-    "#FF1744",
-    "#8B5CF6",
-    "#14B8A6",
-    "#F97316",
-    "#64748B",
-    "#0EA5E9"
+    "#E30613",
+    "#2D3138",
+    "#6B7280",
+    "#9CA3AF",
+    "#B91C1C",
+    "#4B5563",
+    "#D1D5DB",
+    "#111827",
+    "#F87171",
+    "#374151"
   ],
-  "background": "#0A1128",
-  "foreground": "#F8FAFC",
-  "tableAccent": "#00D2FF",
-  "good": "#00E676",
-  "neutral": "#FFB300",
-  "bad": "#FF1744",
-  "minimum": "#0F172A",
-  "center": "#1E3A8A",
-  "maximum": "#00D2FF",
+  "background": "#F7F8FA",
+  "foreground": "#111827",
+  "tableAccent": "#E30613",
+  "good": "#16A34A",
+  "neutral": "#6B7280",
+  "bad": "#E30613",
+  "minimum": "#F3F4F6",
+  "center": "#9CA3AF",
+  "maximum": "#E30613",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 24,
-      "color": "#FFFFFF"
+      "color": "#111827"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 14,
-      "color": "#F8FAFC"
+      "fontSize": 13,
+      "color": "#111827"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
-      "color": "#E2E8F0"
+      "fontSize": 11,
+      "color": "#374151"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 10,
-      "color": "#94A3B8"
+      "color": "#6B7280"
     }
   },
   "visualStyles": {
@@ -48,7 +48,7 @@
       "*": {
         "background": [
           {
-            "color": { "solid": { "color": "#0A1128" } },
+            "color": { "solid": { "color": "#F7F8FA" } },
             "transparency": 0
           }
         ]
@@ -58,15 +58,15 @@
       "*": {
         "background": [
           {
-            "color": { "solid": { "color": "#101F42" } },
+            "color": { "solid": { "color": "#FFFFFF" } },
             "transparency": 0
           }
         ],
         "border": [
           {
             "show": true,
-            "color": { "solid": { "color": "#1E3A8A" } },
-            "radius": 4
+            "color": { "solid": { "color": "#E5E7EB" } },
+            "radius": 6
           }
         ],
         "dropShadow": [
@@ -77,7 +77,7 @@
         "title": [
           {
             "show": true,
-            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "fontColor": { "solid": { "color": "#111827" } },
             "fontSize": 12,
             "fontFamily": "Segoe UI Semibold",
             "alignment": "left"
@@ -89,7 +89,7 @@
       "*": {
         "labels": [
           {
-            "color": { "solid": { "color": "#00D2FF" } },
+            "color": { "solid": { "color": "#111827" } },
             "fontSize": 22,
             "fontFamily": "Segoe UI Semibold"
           }
@@ -97,7 +97,7 @@
         "categoryLabels": [
           {
             "show": true,
-            "color": { "solid": { "color": "#94A3B8" } },
+            "color": { "solid": { "color": "#6B7280" } },
             "fontSize": 9,
             "fontFamily": "Segoe UI"
           }
@@ -108,27 +108,27 @@
       "*": {
         "grid": [
           {
-            "gridVertical": true,
-            "gridVerticalColor": { "solid": { "color": "#1E293B" } },
+            "gridVertical": false,
+            "gridVerticalColor": { "solid": { "color": "#F3F4F6" } },
             "gridHorizontal": true,
-            "gridHorizontalColor": { "solid": { "color": "#1E293B" } },
-            "rowPadding": 4
+            "gridHorizontalColor": { "solid": { "color": "#E5E7EB" } },
+            "rowPadding": 5
           }
         ],
         "columnHeaders": [
           {
-            "fontColor": { "solid": { "color": "#00D2FF" } },
-            "backColor": { "solid": { "color": "#0F172A" } },
+            "fontColor": { "solid": { "color": "#111827" } },
+            "backColor": { "solid": { "color": "#F3F4F6" } },
             "fontFamily": "Segoe UI Semibold",
             "fontSize": 10
           }
         ],
         "values": [
           {
-            "fontColorPrimary": { "solid": { "color": "#F8FAFC" } },
-            "backColorPrimary": { "solid": { "color": "#101F42" } },
-            "fontColorSecondary": { "solid": { "color": "#F8FAFC" } },
-            "backColorSecondary": { "solid": { "color": "#0D1B3E" } },
+            "fontColorPrimary": { "solid": { "color": "#1F2937" } },
+            "backColorPrimary": { "solid": { "color": "#FFFFFF" } },
+            "fontColorSecondary": { "solid": { "color": "#1F2937" } },
+            "backColorSecondary": { "solid": { "color": "#FAFAFB" } },
             "fontFamily": "Segoe UI",
             "fontSize": 9.5
           }
@@ -137,4 +137,3 @@
     }
   }
 }
-

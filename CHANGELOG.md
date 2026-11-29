@@ -4,6 +4,10 @@ All notable refinements, corrections, and architectural alignments applied to th
 
 ---
 
+### [2026-11-29] - Legrand Brand Theme Alignment (Minimal White / Grey / Red)
+- Created `Themes/Legrand_Minimal_Theme.json` (`#F7F8FA` canvas, `#FFFFFF` cards, `#E5E7EB` subtle borders, `#E30613` Legrand Red primary accent, `#2D3138` / `#6B7280` neutral greys) and removed `ControlTower_DarkNavy_Theme.json`.
+- Updated `PHASE_3_IMPLEMENTATION_GUIDE.md`, `README.md`, and the interactive simulation to reflect the minimal Legrand corporate identity.
+
 ### [2026-11-27] - Raw Data & Descriptive Analysis Alignment (No Performance or Data Quality Analysis)
 - Removed `DAX/03_PerformanceMeasures.dax` and `DAX/04_DataQualityMeasures.dax`, and removed KPI pass-rate / on-time percentage scorecards from `DAX/01_BaseMeasures.dax`, leaving strictly raw counts, volumetrics, entity counts, and raw source field distributions.
 - Removed `Responsible_Dept` from `PowerQuery/dim_MilestoneStatus.pq`.

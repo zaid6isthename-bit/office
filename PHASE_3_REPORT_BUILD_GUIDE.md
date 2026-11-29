@@ -11,6 +11,7 @@
 ## Page 1: Executive Overview (Raw Volume & Distribution)
 | Visual Type | Title | Verified Measures / Columns Used |
 | :--- | :--- | :--- |
+| **Header Image** | Legrand Corporate Logo | Insert [`Assets/legrand_logo.png`](file:///c:/Users/Zaid%20Mohammed/Downloads/GroupExport_ControlTower/Assets/legrand_logo.png) in top-left header bar across all 4 pages (Scaling: Fit). |
 | **KPI Card 1** | Total Shipments | `[Total Shipments]` |
 | **KPI Card 2** | Total Gross Weight (MT) | `[Total Gross Weight (MT)]` |
 | **KPI Card 3** | Total Volume (CBM) | `[Total Volume (CBM)]` |
